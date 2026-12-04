@@ -1,0 +1,29 @@
+# Konfigurasi agent riset lokal.
+# Semua server yang kompatibel dengan API OpenAI bisa dipakai: Ollama, llama.cpp server, LM Studio, vLLM.
+
+llm:
+  base_url: http://localhost:11434/v1   # Ollama
+  api_key: ollama                       # diabaikan Ollama, wajib diisi untuk beberapa server lain
+  model: qwen3:14b                      # ganti sesuai VRAM, lihat README
+  temperature: 0.3
+  max_tokens: 4096
+  timeout: 600
+
+embedding:
+  model: nomic-embed-text               # `ollama pull nomic-embed-text`; kosongkan untuk pencarian kata kunci saja
+
+memori:
+  path: data/memori.db
+  fakta_per_giliran: 6                  # fakta relevan yang disisipkan ke konteks setiap pertanyaan
+
+agent:
+  maks_langkah: 12                      # batas pemanggilan tool per pertanyaan
+  workspace: workspace                  # folder kerja: file yang boleh dibaca, script, laporan
+  maks_karakter_tool: 12000             # hasil tool dipotong agar konteks tidak meledak
+
+tools:
+  pencarian: ddgs                       # ddgs (DuckDuckGo, tanpa key) atau searxng
+  searxng_url: http://localhost:8080
+  run_python: true
+  konfirmasi_python: true               # tanya dulu sebelum menjalankan kode buatan model
+  timeout_python: 120

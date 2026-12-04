@@ -1,0 +1,28 @@
+[project]
+name = "riset-agent"
+version = "0.1.0"
+description = "Agent riset dan analisis lokal (Ollama) dengan memori yang bisa di-dump ke Claude"
+requires-python = ">=3.10"
+dependencies = [
+  "requests>=2.31",
+  "pyyaml>=6.0",
+  "beautifulsoup4>=4.12",
+  "pypdf>=4.0",
+  "ddgs>=9.0",
+]
+
+[project.optional-dependencies]
+analisis = ["pandas>=2.0", "openpyxl>=3.1", "matplotlib>=3.8"]
+mcp = ["mcp>=1.2"]
+test = ["pytest>=7"]
+
+[project.scripts]
+riset = "riset_agent.cli:main"
+riset-export = "riset_agent.export:main"
+riset-mcp = "riset_agent.mcp_server:main"
+
+[tool.setuptools]
+packages = ["riset_agent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

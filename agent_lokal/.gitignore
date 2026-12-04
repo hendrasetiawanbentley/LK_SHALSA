@@ -1,0 +1,4 @@
+data/
+workspace/
+finetune/out/
+finetune/*.jsonl
