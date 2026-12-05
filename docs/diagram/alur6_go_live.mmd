@@ -1,0 +1,64 @@
+flowchart TD
+    %% ===== Alur 6 Bagian 2–3: Menuju Go Live =====
+
+    subgraph QA["QA, Validation and Release Management"]
+        A14a["14a. Validasi independen versi rilis<br/>(data uji tertutup)"]
+        A16b["16b. Susun dokumen rilis, paket bukti,<br/>dan rekomendasi go-production<br/>(AIL-F6-03 Bagian B)"]
+        REK{"Rekomendasi QA"}
+    end
+
+    subgraph SEC["Security Testing & Vulnerability Management"]
+        A14b["14b. Uji keamanan versi rilis<br/>(umum dan khusus AI)"]
+    end
+
+    subgraph COE["Inovasi dan CoE"]
+        A16a["16a. Persetujuan teknis atas hasil uji"]
+    end
+
+    subgraph RCM["Risk and Compliance Management"]
+        PRT["Pertimbangan tertulis<br/>(wajib untuk tier Menengah)"]
+    end
+
+    subgraph G2["Keputusan G2: Go-production?"]
+        TIER{"Tier risiko"}
+        SC["IT/AI Steering Committee<br/>melalui IT/AI SC Support"]
+        PJB["Pejabat berwenang<br/>(penetapan atau delegasi tertulis)"]
+        RR["Pimpinan Satuan Kerja pemilik<br/>menerima Risiko Residual"]
+        DEC{"G2 disetujui?"}
+        CAT["Catat keputusan, syarat rilis,<br/>dan risiko yang diterima<br/>(AIL-F6-03 Bagian C)"]
+    end
+
+    subgraph OPS["Deployment and Release Operations"]
+        A17["17. Deployment bertahap versi yang disetujui G2<br/>(cek paket, konfigurasi, akses,<br/>integrasi, syarat rilis)"]
+    end
+
+    subgraph ADP["Business Analyst Enablement & Adoption Review"]
+        A18["18. Cek kesiapan adopsi:<br/>pengguna, proses kerja, pelatihan,<br/>jalur ke manusia"]
+    end
+
+    subgraph USR["Business Analyst / User"]
+        A19["19. Go live:<br/>Sistem AI digunakan dalam pekerjaan"]
+        REC["Catat AIL-F6-03 Bagian D<br/>dan perbarui AI Inventory"]
+    end
+
+    ALUR7(["Alur 7: Operasional dan Pemantauan"])
+    STOP(["Tidak dirilis:<br/>tindak lanjut sesuai keputusan pemutus"])
+
+    A14a --> A16a
+    A14b --> A16a
+    A16a --> A16b
+    A16b --> REK
+    REK -->|"Direkomendasikan /<br/>dengan syarat /<br/>belum direkomendasikan"| TIER
+    PRT -.->|"tier Menengah"| TIER
+    TIER -->|"Tinggi"| SC
+    TIER -->|"Rendah–Menengah"| PJB
+    SC --> RR
+    PJB --> RR
+    RR --> DEC
+    DEC -->|"Ya"| CAT
+    DEC -->|"Tidak"| STOP
+    CAT --> A17
+    A17 --> A18
+    A18 --> A19
+    A19 --> REC
+    REC --> ALUR7
